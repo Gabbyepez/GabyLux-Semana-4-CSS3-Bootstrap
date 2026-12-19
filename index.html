@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GABBYLUX - Rosas eternas, arreglos florales y regalos personalizados en Lago Agrio, Sucumbíos.">
+    <meta name="theme-color" content="#a66d7d">
+    <title>GABBYLUX | Rosas Eternas</title>
+
+    <!-- Bootstrap 5: estilos mediante CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --rosa-principal: #a66d7d;
+            --rosa-medio: #b77e8e;
+            --rosa-claro: #f8e8eb;
+            --rosa-suave: #fff8f7;
+            --dorado: #c5a36a;
+            --texto: #51413f;
+            --texto-suave: #725c5d;
+            --blanco: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: var(--rosa-suave);
+            color: var(--texto);
+            line-height: 1.7;
+        }
+
+        .barra-superior {
+            background-color: #f2dce1;
+            color: #79565e;
+            text-align: center;
+            padding: 9px 12px;
+            font-size: .76rem;
+            letter-spacing: 1.5px;
+        }
+
+        .marca {
+            background: var(--blanco);
+            text-align: center;
+            padding: 25px 15px 22px;
+        }
+
+        .marca img {
+            width: 118px;
+            height: 118px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #ead0d5;
+            margin-bottom: 10px;
+        }
+
+        .marca h1 {
+            margin: 0;
+            color: var(--rosa-principal);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            letter-spacing: 7px;
+        }
+
+        .marca .lema-corto {
+            color: #a78589;
+            letter-spacing: 4px;
+            font-size: .8rem;
+            margin: 3px 0;
+        }
+
+        .marca .frase-marca {
+            color: #98777b;
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+            margin: 6px 0 0;
+        }
+
+        .navbar-gabby {
+            background: #fff;
+            border-top: 1px solid #f5e8e9;
+            border-bottom: 1px solid #f0dfe2;
+            box-shadow: 0 3px 12px rgba(80, 45, 55, .05);
+        }
+
+        .navbar-gabby .navbar-brand,
+        .navbar-gabby .nav-link {
+            color: #73565b;
+            font-weight: 700;
+            letter-spacing: .7px;
+            font-size: .83rem;
+        }
+
+        .navbar-gabby .nav-link:hover,
+        .navbar-gabby .nav-link:focus {
+            color: var(--rosa-medio);
+        }
+
+        .navbar-gabby .navbar-toggler {
+            border-color: #e7cbd1;
+        }
+
+        .navbar-gabby .navbar-toggler:focus {
+            box-shadow: 0 0 0 .2rem rgba(183, 126, 142, .2);
+        }
+
+        main {
+            width: 100%;
+        }
+
+        .seccion {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 48px 30px;
+            background: var(--blanco);
+            border-radius: 14px;
+            box-shadow: 0 5px 22px rgba(166, 109, 125, .09);
+        }
+
+        .subtitulo {
+            color: #c18c98;
+            font-size: .72rem;
+            letter-spacing: 3px;
+            text-align: center;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .titulo-seccion {
+            color: var(--rosa-principal);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(1.8rem, 4vw, 2.25rem);
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .inicio {
+            max-width: none;
+            margin: 0;
+            border-radius: 0;
+            padding: 85px 20px;
+            text-align: center;
+            background: linear-gradient(120deg, #f8e1e5, #fff4f1, #f5e5e0);
+        }
+
+        .inicio .contenido-inicio {
+            max-width: 850px;
+            margin: auto;
+        }
+
+        .inicio h2 {
+            color: #965d6d;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: clamp(2rem, 5vw, 2.8rem);
+            margin-bottom: 18px;
+        }
+
+        .inicio p {
+            color: var(--texto-suave);
+            font-size: 1rem;
+            line-height: 1.9;
+        }
+
+        .frase {
+            color: var(--rosa-principal) !important;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.2rem !important;
+            font-style: italic;
+            margin-top: 18px;
+        }
+
+        .btn-gabby {
+            display: inline-block;
+            background-color: var(--rosa-medio);
+            border: 1px solid var(--rosa-medio);
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: .82rem;
+            font-weight: 700;
+            letter-spacing: .6px;
+            text-decoration: none;
+            transition: .25s ease;
+        }
+
+        .btn-gabby:hover,
+        .btn-gabby:focus {
+            background-color: #91606e;
+            border-color: #91606e;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .btn-gabby-outline {
+            display: inline-block;
+            color: var(--rosa-principal);
+            border: 1px solid var(--rosa-medio);
+            background: transparent;
+            padding: 10px 22px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: .25s ease;
+        }
+
+        .btn-gabby-outline:hover {
+            background: var(--rosa-medio);
+            color: #fff;
+        }
+
+        .nosotros {
+            text-align: center;
+        }
+
+        .nosotros-contenido {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .decoracion {
+            color: #d5a0ad;
+            font-size: 1.3rem;
+            margin: 12px 0 24px;
+        }
+
+        .nosotros p.descripcion {
+            color: #6e5d5c;
+            font-size: .98rem;
+            line-height: 2;
+            text-align: left;
+        }
+
+        .nosotros h3 {
+            color: #ad7785;
+            font-family: Georgia, "Times New Roman", serif;
+            font-style: italic;
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-top: 22px;
+        }
+                .productos {
+            background: #fff0f1;
+        }
+
+        .productos-intro {
+            color: #796668;
+            line-height: 1.8;
+            max-width: 760px;
+            margin: 0 auto 22px;
+            text-align: center;
+        }
+
+        .imagen-catalogo {
+            display: block;
+            width: 100%;
+            max-width: 780px;
+            height: auto;
+            margin: 22px auto 32px;
+            border: 5px solid #fff;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, .08);
+        }
+
+        .tarjeta-producto {
+            height: 100%;
+            border: 1px solid #f0dadd;
+            border-radius: 12px;
+            background: #fff;
+            text-align: center;
+            padding: 25px 18px;
+            box-shadow: 0 4px 14px rgba(166, 109, 125, .07);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+        .tarjeta-producto:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 9px 22px rgba(166, 109, 125, .15);
+        }
+
+        .icono-producto {
+            font-size: 2.1rem;
+            margin-bottom: 10px;
+        }
+
+        .tarjeta-producto h3 {
+            color: var(--rosa-principal);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.25rem;
+            margin-bottom: 9px;
+        }
+
+        .tarjeta-producto p {
+            color: #796668;
+            font-size: .92rem;
+            margin: 0;
+        }
+
+        .video {
+            text-align: center;
+        }
+
+        .video p {
+            color: #786767;
+            line-height: 1.8;
+            margin-bottom: 22px;
+        }
+
+        .video-contenedor {
+            max-width: 760px;
+            margin: auto;
+            overflow: hidden;
+            border: 5px solid #f6e5e8;
+            border-radius: 12px;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, .08);
+        }
+
+        .video-contenedor iframe {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border: 0;
+        }
+
+        .informacion {
+            max-width: 1150px;
+            margin: 30px auto;
+            padding: 42px 25px;
+            border-radius: 14px;
+            text-align: center;
+            color: #70575b;
+            background: linear-gradient(120deg, #f2dce1, #f9e9e9);
+        }
+
+        .informacion h2,
+        .informacion h3 {
+            color: var(--rosa-principal);
+            font-family: Georgia, "Times New Roman", serif;
+        }
+
+        .informacion h3 {
+            margin: 20px 0 8px;
+            font-size: 1.35rem;
+        }
+
+        .informacion p {
+            margin-bottom: 7px;
+        }
+
+        #contacto {
+            text-align: center;
+        }
+
+        #contacto .texto-contacto {
+            color: #705e5e;
+            line-height: 1.9;
+        }
+
+        .datos-contacto {
+            background: #fff8f7;
+            border: 1px solid #f0dadd;
+            border-radius: 12px;
+            padding: 22px;
+            height: 100%;
+        }
+
+        .datos-contacto h3,
+        .formulario-contacto h3 {
+            color: var(--rosa-principal);
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: 400;
+            margin-bottom: 16px;
+        }
+
+        .datos-contacto a {
+            color: var(--rosa-principal);
+            text-decoration: none;
+            overflow-wrap: anywhere;
+        }
+
+        .datos-contacto a:hover {
+            text-decoration: underline;
+        }
+
+        .redes {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .redes a {
+            display: inline-block;
+            background: var(--rosa-medio);
+            color: #fff;
+            padding: 10px 19px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: .85rem;
+            transition: .25s ease;
+        }
+
+        .redes a:hover {
+            background: #91606e;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .formulario-contacto {
+            text-align: left;
+            background: #fff;
+            border: 1px solid #f0dadd;
+            border-radius: 12px;
+            padding: 24px;
+            height: 100%;
+        }
+
+        .formulario-contacto label {
+            color: #70575b;
+            font-weight: 700;
+            font-size: .9rem;
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            border-color: #ead0d5;
+            padding: 11px 12px;
+        }
+
+        .form-control:focus {
+            border-color: var(--rosa-medio);
+            box-shadow: 0 0 0 .2rem rgba(183, 126, 142, .16);
+        }
+
+        footer {
+            background: #73565b;
+            color: #fff5f3;
+            text-align: center;
+            padding: 35px 18px;
+            line-height: 1.9;
+        }
+
+        footer h2 {
+            color: #ffe5e9;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 2rem;
+            letter-spacing: 6px;
+        }
+
+        footer p {
+            font-size: .86rem;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 767.98px) {
+            .marca {
+                padding: 20px 12px;
+            }
+
+            .marca img {
+                width: 95px;
+                height: 95px;
+            }
+
+            .marca h1 {
+                letter-spacing: 4px;
+            }
+
+            .marca .lema-corto {
+                letter-spacing: 2px;
+            }
+
+            .seccion {
+                margin: 18px 12px;
+                padding: 32px 18px;
+                border-radius: 12px;
+            }
+
+            .inicio {
+                margin: 0;
+                padding: 58px 18px;
+                border-radius: 0;
+            }
+
+            .informacion {
+                margin: 18px 12px;
+                padding: 32px 18px;
+            }
+
+            .nosotros p.descripcion {
+                text-align: left;
+                font-size: .92rem;
+            }
+
+            .formulario-contacto {
+                padding: 19px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .barra-superior {
+                font-size: .66rem;
+                letter-spacing: .7px;
+            }
+
+            .redes a {
+                padding: 9px 14px;
+                font-size: .8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- BARRA SUPERIOR -->
+    <div class="barra-superior">
+        GABBYLUX | DETALLES QUE DURAN PARA SIEMPRE
+    </div>
+
+    <!-- ENCABEZADO -->
+    <header class="marca">
+        <img src="imagenes/logo-gabbylux.webp.jpg"
+             alt="Logotipo de GABBYLUX"
+             class="img-fluid">
+        <h1>GABBYLUX</h1>
+        <p class="lema-corto">ROSAS ETERNAS</p>
+        <p class="frase-marca">Detalles que duran para siempre</p>
+    </header>
+
+    <!-- MENÚ DE NAVEGACIÓN RESPONSIVO CON BOOTSTRAP -->
+    <nav class="navbar navbar-expand-lg navbar-gabby sticky-top" aria-label="Menú principal">
+        <div class="container">
+            <a class="navbar-brand d-lg-none" href="#inicio">GABBYLUX</a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#menuPrincipal"
+                    aria-controls="menuPrincipal"
+                    aria-expanded="false"
+                    aria-label="Abrir o cerrar menú de navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse justify-content-center" id="menuPrincipal">
+                <ul class="navbar-nav text-center">
+                    <li class="nav-item"><a class="nav-link px-lg-3" href="#inicio">INICIO</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3" href="#nosotros">QUIÉNES SOMOS</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3" href="#productos">PRODUCTOS</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3" href="#video">VIDEO</a></li>
+                    <li class="nav-item"><a class="nav-link px-lg-3" href="#contacto">CONTACTO</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- INICIO -->
+        <section id="inicio" class="inicio">
+            <div class="contenido-inicio container">
+                <p class="subtitulo">BIENVENIDOS A GABBYLUX</p>
+                <h2>Detalles que enamoran</h2>
+                <p>
+                    En GABBYLUX encontrarás hermosos detalles elaborados con dedicación y creatividad.
+                    Ofrecemos rosas eternas, arreglos florales y regalos personalizados para sorprender
+                    a las personas especiales de tu vida.
+                </p>
+                <p class="frase">Cada detalle cuenta una historia de amor.</p>
+                <a href="#productos" class="btn btn-gabby mt-3">DESCUBRE NUESTROS PRODUCTOS</a>
+            </div>
+        </section>
+
+        <!-- QUIÉNES SOMOS -->
+        <section id="nosotros" class="seccion nosotros">
+            <div class="container-fluid nosotros-contenido">
+                <p class="subtitulo">CONOCE NUESTRA HISTORIA</p>
+                <h2 class="titulo-seccion">¿Quiénes Somos?</h2>
+                <div class="decoracion">✿ ───────── ♡ ───────── ✿</div>
+
+                <div class="row justify-content-center">
+                    <article class="col-12 col-lg-10">
+                        <p class="descripcion">
+                            GABBYLUX es un emprendimiento dedicado a la elaboración de rosas eternas,
+                            arreglos florales y detalles personalizados. Nuestro objetivo es ofrecer
+                            regalos originales y especiales para diferentes ocasiones, como cumpleaños,
+                            aniversarios, graduaciones y fechas importantes.
+                        </p>
+                        <p class="descripcion">
+                            Nos caracterizamos por trabajar con creatividad, paciencia y dedicación,
+                            cuidando cada detalle para conseguir presentaciones bonitas y diferentes.
+                            Elaboramos rosas de listón, ramos, cajas decorativas y arreglos acompañados
+                            de peluches, chocolates y otros elementos.
+                        </p>
+                        <p class="descripcion">
+                            También realizamos diseños personalizados, tomando en cuenta los colores y
+                            gustos de cada cliente. Buscamos que nuestros productos sean una forma
+                            especial de demostrar amor, amistad, gratitud y cariño.
+                        </p>
+                        <p class="descripcion">
+                            En GABBYLUX creemos que los pequeños detalles pueden convertirse en grandes
+                            recuerdos. Por eso, cada arreglo es preparado con esmero, procurando brindar
+                            una buena atención y productos que transmitan alegría.
+                        </p>
+                    </article>
+                </div>
+
+                <div class="decoracion">✿ ───────── ♡ ───────── ✿</div>
+                <h3>GABBYLUX: detalles hechos con amor.</h3>
+            </div>
+        </section>
+
+        <!-- PRODUCTOS -->
+        <section id="productos" class="seccion productos">
+            <div class="container-fluid">
+                <p class="subtitulo">NUESTRAS CREACIONES</p>
+                <h2 class="titulo-seccion">Nuestros Productos</h2>
+                <p class="productos-intro">
+                    Conoce algunos de nuestros diseños y creaciones especiales, preparados con amor y dedicación.
+                </p>
+
+                <img src="imagenes/productos-gabbylux.webp.jpg"
+                     alt="Catálogo de arreglos florales y rosas eternas GABBYLUX"
+                     class="img-fluid imagen-catalogo">
+
+                <article>
+                    <h3 class="text-center mb-4" style="color:#a66d7d; font-family:Georgia,serif;">
+                        Lo que ofrecemos
+                    </h3>
+
+                    <div class="row g-3 g-lg-4">
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="card tarjeta-producto">
+                                <div class="icono-producto" aria-hidden="true">🌹</div>
+                                <h3>Ramos de rosas eternas</h3>
+                                <p>Arreglos especiales elaborados para conservar un recuerdo lleno de cariño.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="card tarjeta-producto">
+                                <div class="icono-producto" aria-hidden="true">🌷</div>
+                                <h3>Arreglos de tulipanes</h3>
+                                <p>Detalles florales con diseños delicados y combinaciones de colores.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="card tarjeta-producto">
+                                <div class="icono-producto" aria-hidden="true">🎁</div>
+                                <h3>Cajas decoradas</h3>
+                                <p>Cajas con rosas y decoraciones para sorprender en ocasiones especiales.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="card tarjeta-producto">
+                                <div class="icono-producto" aria-hidden="true">🧸</div>
+                                <h3>Ramos con peluches</h3>
+                                <p>Combinaciones de flores y peluches para regalar momentos inolvidables.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="card tarjeta-producto">
+                                <div class="icono-producto" aria-hidden="true">🍫</div>
+                                <h3>Arreglos con chocolates</h3>
+                                <p>Regalos creativos que combinan flores y dulces detalles.</p>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-6 col-lg-4">
+                            <div class="card tarjeta-producto">
+                                <div class="icono-producto" aria-hidden="true">💝</div>
+                                <h3>Detalles personalizados</h3>
+                                <p>Diseños para cumpleaños, aniversarios y otras celebraciones especiales.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- VIDEO -->
+        <section id="video" class="seccion video">
+            <div class="container">
+                <p class="subtitulo">ARTE Y CREATIVIDAD</p>
+                <h2 class="titulo-seccion">Conoce cómo se elaboran las rosas eternas</h2>
+                <p>
+                    Te compartimos un video relacionado con la elaboración de rosas eternas de listón satinado.
+                </p>
+
+                <div class="video-contenedor">
+                    <iframe src="https://www.youtube.com/embed/lQiRQkfcHz8"
+                            title="Tutorial de rosas eternas"
+                            loading="lazy"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+
+        <!-- INFORMACIÓN ADICIONAL -->
+        <aside class="informacion p-3">
+            <div class="container">
+                <h2 class="titulo-seccion">Información Especial</h2>
+                <p>
+                    En GABBYLUX elaboramos detalles para cumpleaños, aniversarios y celebraciones especiales.
+                    Consulta por diseños personalizados.
+                </p>
+                <h3>Horario de atención</h3>
+                <p><strong>Lunes a sábado:</strong> 09:00 a 18:00</p>
+                <p><strong>Domingos:</strong> previa consulta</p>
+                <p class="mb-0">¡Estamos encantados de ayudarte a elegir un regalo especial!</p>
+            </div>
+        </aside>
+
+        <!-- CONTACTO -->
+        <section id="contacto" class="seccion">
+            <div class="container-fluid">
+                <p class="subtitulo">ESTAMOS PARA ATENDERTE</p>
+                <h2 class="titulo-seccion">Contáctanos</h2>
+                <p class="texto-contacto text-center mb-4">
+                    Será un gusto ayudarte a elegir un detalle especial.
+                </p>
+
+                <div class="row g-4 align-items-stretch">
+                    <div class="col-12 col-lg-5">
+                        <div class="datos-contacto">
+                            <h3>Información de contacto</h3>
+                            <p>
+                                <strong>Teléfono:</strong><br>
+                                <a href="tel:+593959873845">0959873845</a>
+                            </p>
+                            <p>
+                                <strong>Correo electrónico:</strong><br>
+                                <a href="mailto:chino_oh@hotmail.com">chino_oh@hotmail.com</a>
+                            </p>
+                            <p>
+                                <strong>Ubicación:</strong><br>
+                                Lago Agrio, Sucumbíos, Ecuador.
+                            </p>
+
+                            <h3 class="mt-4">Síguenos en nuestras redes sociales</h3>
+                            <div class="redes">
+                                <a href="https://www.facebook.com/share/1F65fyXJvd/"
+                                   target="_blank" rel="noopener noreferrer">Facebook</a>
+                                <a href="https://www.instagram.com/"
+                                   target="_blank" rel="noopener noreferrer">Instagram</a>
+                                <a href="https://www.tiktok.com/@gabbylux_"
+                                   target="_blank" rel="noopener noreferrer">TikTok</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-lg-7">
+                        <form class="formulario-contacto" id="formularioContacto">
+                            <h3>Envíanos un mensaje</h3>
+
+                            <div class="mb-3">
+                                <label for="nombre" class="form-label">Nombre completo</label>
+                                <input type="text" class="form-control" id="nombre"
+                                       name="nombre" placeholder="Escribe tu nombre"
+                                       autocomplete="name" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="correo" class="form-label">Correo electrónico</label>
+                                <input type="email" class="form-control" id="correo"
+                                       name="correo" placeholder="nombre@correo.com"
+                                       autocomplete="email" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="asunto" class="form-label">Asunto</label>
+                                <input type="text" class="form-control" id="asunto"
+                                       name="asunto" placeholder="Motivo de tu mensaje" required>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="mensaje" class="form-label">Mensaje</label>
+                                <textarea class="form-control" id="mensaje" name="mensaje"
+                                          rows="4" placeholder="Escribe tu mensaje aquí"
+                                          required></textarea>
+                            </div>
+
+                            <button type="submit" class="btn btn-gabby">PREPARAR MENSAJE</button>
+                            <p class="small text-muted mt-3 mb-0">
+                                Al enviar, se abrirá tu aplicación de correo con el mensaje preparado.
+                            </p>
+                            <div id="avisoFormulario" class="small mt-2" role="status" aria-live="polite"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer>
+        <h2>GABBYLUX</h2>
+        <p>ROSAS ETERNAS</p>
+        <p>Desarrollado por: Gabriela Moreno</p>
+        <p>Asignatura: Desarrollo de Aplicaciones Web</p>
+        <p>Año: 2026</p>
+        <p>© GABBYLUX - Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Bootstrap JavaScript: permite desplegar el menú en celulares -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // El formulario prepara un correo con los datos ingresados.
+        // No almacena ni envía información a un servidor.
+        document.getElementById("formularioContacto").addEventListener("submit", function (evento) {
+            evento.preventDefault();
+
+            const nombre = document.getElementById("nombre").value.trim();
+            const correo = document.getElementById("correo").value.trim();
+            const asunto = document.getElementById("asunto").value.trim();
+            const mensaje = document.getElementById("mensaje").value.trim();
+            const aviso = document.getElementById("avisoFormulario");
+
+            const destinatario = "chino_oh@hotmail.com";
+            const asuntoCorreo = encodeURIComponent("Consulta GABBYLUX: " + asunto);
+            const cuerpoCorreo = encodeURIComponent(
+                "Nombre: " + nombre + "\n" +
+                "Correo: " + correo + "\n\n" +
+                "Mensaje:\n" + mensaje
+            );
+
+            aviso.textContent = "Se abrirá tu aplicación de correo para completar el envío.";
+            aviso.style.color = "#73565b";
+
+            window.location.href =
+                "mailto:" + destinatario +
+                "?subject=" + asuntoCorreo +
+                "&body=" + cuerpoCorreo;
+        });
+    </script>
+</body>
+</html>
